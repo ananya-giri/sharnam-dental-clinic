@@ -289,3 +289,23 @@ body:after{content:"";position:fixed;inset:-40%;z-index:-1;pointer-events:none;o
   .tstep{padding-left:0;padding-top:70px}
 }
 @media(prefers-reduced-motion:reduce){.timeline:before,.tdot{animation:none}}
+
+/* Pearlshore living background: drifting pearl orbs, faint tooth pattern, sparkle dust */
+body{background:linear-gradient(180deg,#f7f1e2 0%,#eef4f2 45%,#e6f0f3 100%)}
+body::before{content:"";position:fixed;inset:-12%;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(560px circle at 12% 8%,rgba(127,182,204,.38),transparent 62%),
+    radial-gradient(640px circle at 88% 22%,rgba(238,214,170,.55),transparent 64%),
+    radial-gradient(520px circle at 78% 82%,rgba(150,205,200,.34),transparent 62%),
+    radial-gradient(460px circle at 8% 88%,rgba(127,182,204,.26),transparent 60%);
+  animation:orbDrift 26s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cpath d='M75 34c-8-9-30-9-36 4-5 11 1 22 4 33 3 12 5 32 12 32 6 0 5-16 10-24 3-5 17-5 20 0 5 8 4 24 10 24 7 0 9-20 12-32 3-11 9-22 4-33-6-13-28-13-36-4z' fill='none' stroke='%235b7d8c' stroke-opacity='.13' stroke-width='2.4'/%3E%3Ccircle cx='24' cy='118' r='2.4' fill='%23d9a84e' fill-opacity='.35'/%3E%3Cpath d='M122 18l2.6 7 7 2.6-7 2.6-2.6 7-2.6-7-7-2.6 7-2.6z' fill='%237fb6cc' fill-opacity='.32'/%3E%3C/svg%3E");
+  background-size:150px 150px;animation:patternFloat 40s linear infinite}
+@keyframes orbDrift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.06)}}
+@keyframes patternFloat{from{background-position:0 0}to{background-position:150px -300px}}
+.treatments{background:linear-gradient(180deg,rgba(250,246,236,.55),rgba(233,222,196,.55))}
+.next-strip{background:rgba(233,222,196,.6);backdrop-filter:blur(6px)}
+.stat,.form-card{background:rgba(255,255,255,.78);backdrop-filter:blur(10px)}
+@media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
